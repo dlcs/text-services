@@ -223,7 +223,7 @@ The Demo app needs `appsettings.Development.json` with Builder and Search API ba
 - **Text normalisation**: Lowercase, collapse whitespace, strip non-alphanumeric.
 - **Autocomplete buckets**: 3-character prefix. Words longer than 2 characters only. Ordered by length then alphabetically.
 - **Job IDs with slashes**: Handled throughout with catch-all route parameters `{**id}`.
-- **Protobuf field numbers**: Never change once assigned.
+- **Protobuf field numbers**: Never change once assigned. `text.bin`/`autocomplete.bin` are read by non-.NET consumers via `src/TextServices.Core/Models/textservices.proto`; before changing any `[ProtoContract]` model or how `ITextStore` writes them, follow the rules in `PROTOBUF-INTEROPERABILITY.md` (`ProtoSchemaTests` enforces the schema but cannot catch every breaking change).
 - **`JobServices` bitmask**: Controls which derivatives are built and which endpoints are active. The capabilities file is the last artefact a job writes, so a missing file (job running or failed) means no services are enabled. The text-augmented Manifest only links to services enabled in it.
 - **`DeleteArtefacts`**: Call before reprocessing a job so stale derivatives from a previous run don't persist.
 - **`AllowFileImageProxy`**: Only enable in trusted local-dev environments.

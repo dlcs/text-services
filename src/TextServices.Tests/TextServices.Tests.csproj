@@ -41,6 +41,7 @@
 
   <ItemGroup>
     <None Remove="SearchApi\bash.exe.stackdump" />
+    <None Include="..\TextServices.Core\Models\textservices.proto" Link="textservices.proto" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

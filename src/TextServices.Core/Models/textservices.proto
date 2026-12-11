@@ -1,0 +1,71 @@
+// Schema for the TextServices binary artefacts written by ITextStore:
+//   text.bin          -> message Text
+//   autocomplete.bin  -> message AutoComplete
+// Each file is a single, bare protobuf message: no length prefix, no compression.
+//
+// The C# models in this folder (protobuf-net [ProtoContract]s) are the source of truth;
+// ProtoSchemaTests fails if this file drifts from them. Field numbers are a published
+// contract: never renumber, retype or reuse a field. See PROTOBUF-INTEROPERABILITY.md
+// at the repository root for how to read these files and the rules for changing them.
+//
+// Notes for readers:
+//   - Text.Words is keyed by the word's start position in NormalisedFullText (= Word.PosNorm).
+//   - Word.Idx and ComposedBlock.ImageIndex are zero-based indexes into Text.Images
+//     (one entry per page/Canvas). Image.StartCharacter is the PosNorm of that page's first word.
+//   - Word and ComposedBlock X/Y/W/H are in Canvas pixel coordinates. Image.Width/Height are the
+//     Canvas size, 0 when unknown. StartMs/EndMs are set only for temporal (VTT) content,
+//     where Image.IsTemporalContent is true.
+//   - Default values (0, "", empty lists) are not written, as in proto3.
+//   - AutoComplete.Buckets maps a 3-character prefix to the words that start with it.
+//     proto3 maps cannot have repeated values, so it is a list of key/value entries.
+syntax = "proto3";
+package textservices;
+
+message AutoComplete {
+   repeated KeyValuePair_String_HashSet_String Buckets = 1;
+}
+message ComposedBlock {
+   int32 ImageIndex = 1;
+   int32 StartCharacter = 2;
+   int32 EndCharacter = 3;
+   int32 ComposedBlockIndex = 4;
+   int32 X = 5;
+   int32 Y = 6;
+   int32 W = 7;
+   int32 H = 8;
+   string BlockType = 9;
+}
+message Image {
+   int32 StartCharacter = 1;
+   string ImageIdentifier = 2;
+   bool IsTemporalContent = 3;
+   int32 Width = 4;
+   int32 Height = 5;
+}
+message KeyValuePair_String_HashSet_String {
+   string Key = 1;
+   repeated string Value = 2;
+}
+message Text {
+   string NormalisedFullText = 1;
+   string RawFullText = 2;
+   map<int32,Word> Words = 3;
+   repeated Image Images = 4;
+   repeated ComposedBlock ComposedBlocks = 5;
+}
+message Word {
+   string ContentRaw = 1;
+   string ContentNorm = 2;
+   int32 X = 3;
+   int32 Y = 4;
+   int32 W = 5;
+   int32 H = 6;
+   int32 Wd = 7;
+   int32 Li = 8;
+   int32 Sp = 9;
+   int32 Idx = 10;
+   int32 PosNorm = 11;
+   int32 PosRaw = 12;
+   int32 StartMs = 13;
+   int32 EndMs = 14;
+}
