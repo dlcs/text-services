@@ -498,3 +498,4 @@ standard .NET double-underscore separator for nested keys (e.g.
 
 - [Builder API reference](docs/builder-api.md)
 - [Search API reference](docs/search-api.md)
+- [Protobuf artefacts: format and interoperability](PROTOBUF-INTEROPERABILITY.md): reading `text.bin` / `autocomplete.bin` from any language, and the rules for changing the models
